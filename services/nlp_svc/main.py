@@ -12,7 +12,8 @@ app = FastAPI(title="nlp_svc (mock)")
 
 @app.post("/extract")
 async def extract(payload: dict):
-    return {"entities": [], "service": "nlp_svc"}
+    question = payload.get("question", "")
+    return {"entities": [], "service": "nlp_svc", "input_received": question}
 
 
 @app.get("/healthz")

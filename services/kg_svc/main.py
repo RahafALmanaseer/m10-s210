@@ -10,5 +10,6 @@ async def kg_query(payload: dict):
 
 
 @app.get("/healthz")
-async def healthz():
-    return {"status": "ok"}
+async def kg_query(payload: dict):
+    question = payload.get("question", "")
+    return {"cypher": "MATCH (n) RETURN n", "rows": [], "count": 0, "service": "kg_svc"}
